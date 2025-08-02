@@ -1,0 +1,29 @@
+.header{
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+ul{
+  list-style: none;
+}
+
+.inner-menu ul{
+  display: flex;
+}
+
+.inner-menu ul li{
+  margin-right: 25px;
+}
+.inner-mini ul{
+  display: flex;
+}
+
+.inner-mini ul li {
+  margin-left: 25px;
+}
+.header .active{
+  padding-bottom: 2px;
+  border-bottom: 2px solid #49557e;
+}

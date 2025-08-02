@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "es6",
+    "module": "commonjs",
+    "removeComments": true,
+    "esModuleInterop": true // Dùng từ khóa import thay cho required
+  }
+}

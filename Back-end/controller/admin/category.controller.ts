@@ -11,6 +11,35 @@ export const index = async (req: Request, res: Response) => {
   })
 }
 
+export const detail = async (req: Request, res: Response) => {
+  try {
+    const id: string = req.params.id;
+  if(id){
+    const category = await Category.findOne({
+      _id: id,
+      deleted: false
+    });
+
+    return res.json({
+      code: 200,
+      message: "Thành công",
+      category: category
+    })
+  }
+  else{
+     return res.json({
+      code: 400,
+      message: "ID không hợp lệ",
+    })
+  }
+  } catch (error) {
+     return res.json({
+      code: 400,
+      message: "Hệ thống đang bận vui lòng thử lại",
+    })
+  }
+}
+
 export const create = async (req: Request, res: Response) => {
   try {
     const name: string = req.body.name;

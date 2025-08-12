@@ -24,10 +24,10 @@ function EditProduct() {
       const result1 = await getAllCategory();
       const result2 = await getInfoProduct(id);
 
-      const rawProduct = result2.infoProduct[0];
+      const rawProduct = result2?.infoProduct;
 
       //format lại ảnh để gán lại upload
-      const fileListFormatted = rawProduct.images?.map((url, index) => ({
+      const fileListFormatted = rawProduct?.images?.map((url, index) => ({
         uid: `${index}`,
         name: `image-${index}.jpg`,
         status: 'done',
@@ -36,7 +36,12 @@ function EditProduct() {
 
       setCategory(result1.categories);
 
-
+      if (rawProduct) {
+        setProduct({
+          ...rawProduct,
+          images: fileListFormatted
+        });
+      }
       setProduct({
         ...rawProduct,
         images: fileListFormatted
@@ -44,6 +49,8 @@ function EditProduct() {
     };
     fetchApi();
   }, [id]);
+
+  console.log(product);
 
   const handleUpdate = async (values) => {
   setLoading(true);

@@ -2,9 +2,25 @@ import { Request, Response } from "express";
 import Product from "../../models/product.model";
 
 export const index = async (req: Request, res: Response) => {
-  const products = await Product.find({
+  const find : Record<string, any> = {
     deleted: false
-  });
+  }
+  const fillterKey = req.query.fillterKey as string;
+  const fillterValue = req.query.fillterValue as string;
+  if(fillterKey && fillterValue){
+    find[fillterKey] = fillterValue;
+  }
+
+  const sortKey = req.query.sortKey as string;
+  const sortValue = req.query.sortValue as string;
+
+  const sort : Record<string, any> = {};
+
+  if(sortKey && sortValue) {
+    sort[sortKey] = sortValue;
+  }
+
+  const products = await Product.find(find).sort(sort);
   return res.json({
     code: 200,
     products: products
@@ -15,7 +31,7 @@ export const detail = async (req: Request, res: Response) => {
   const id: string = req.params.id;
 
   if (id) {
-    const infoProduct = await Product.find({
+    const infoProduct = await Product.findOne({
       _id: id,
       deleted: false
     })

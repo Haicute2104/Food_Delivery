@@ -1,9 +1,9 @@
-import e, { Request, Response } from "express"
-import User from "../../models/user.model";
-import { md5 } from "md5";
+import { Request, Response } from "express"
+import md5 from "md5";
 import * as genarate from "../../helpers/generate";
 import ForgotPassword from "../../models/forgotPassword.model";
 import sendMail from "../../helpers/sendMail";
+import User from "../../models/user.model";
 
 export const register = async (req: Request, res: Response) => {
   try {
@@ -22,23 +22,17 @@ export const register = async (req: Request, res: Response) => {
         message: "Email đã tồn tại"
       })
     }
-
     else {
       const user = new User({
-        fullName: fullName,
         email: email,
         password: md5(password),
-        token: genarate.generateToken(30)
-      })
+        fullName: fullName,
+      });
 
       await user.save();
-
-      const token = user.token;
-
       return res.json({
         code: 200,
         message: "Tạo tài khoản thành công",
-        token: token
       })
     }
   } catch (error) {
@@ -80,7 +74,8 @@ export const login = async (req: Request, res: Response) => {
     res.json({
       code: 200,
       message: "Đăng nhập thành công",
-      token: newToken
+      token: newToken,
+      user: user
     })
 
   } catch (error) {
@@ -127,7 +122,7 @@ export const forgotPassword = async (req: Request, res: Response) => {
 
       if (!exitsEmail) {
         return res.json({
-          code: 200,
+          code: 400,
           message: "Không tồn tại tài khoản này."
         })
       }
@@ -180,26 +175,41 @@ export const otpPassword = async (req: Request, res: Response) => {
       return res.json({
         code: 400,
         message: "OTP không chính xác."
-      })
+      });
     }
 
-    const user = await User.findOne({
-      email: email
-    });
+    const user = await User.findOne({ email: email });
 
-    const token = user.token;
+    if (!user) {
+      return res.json({
+        code: 400,
+        message: "Không tìm thấy người dùng"
+      });
+    }
+
+    // ✅ Tạo token mới và lưu vào user
+    const newToken = genarate.generateToken(30);
+    user.token = newToken;
+    await user.save();
+
     return res.json({
       code: 200,
-      message: "Lấy mật khẩu thành công.",
-      token: token
-    })
+      message: "Xác minh OTP thành công.",
+      token: newToken,       // ✅ Trả về token mới
+      user: {
+        _id: user._id,
+        email: user.email,
+        fullName: user.fullName,
+        address: user.address,
+      }
+    });
   } catch (error) {
     return res.json({
       code: 400,
-      message: "Hệ thống đang bận. Vui lòng thử lại",
-    })
+      message: "Hệ thống đang bận. Vui lòng thử lại"
+    });
   }
-}
+};
 
 export const resetPassword = async (req: Request, res: Response) => {
   try {
@@ -243,4 +253,21 @@ export const resetPassword = async (req: Request, res: Response) => {
       message: "Hệ thống đang bận vui lòng thử lại"
     })
   }
+}
+
+export const detail = async (req: Request, res: Response) => {
+  try {
+    const user = req["user"];
+    return res.json({
+      code: 200,
+      message: "Thành công",
+      user: user
+    })
+  } catch (error) {
+    return res.json({
+      code: 400,
+      message: "Hệ thống đang bận vui lòng thử lại"
+    })
+  }
+
 }

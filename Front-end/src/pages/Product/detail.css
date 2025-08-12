@@ -1,0 +1,21 @@
+.detail {
+  padding: 50px;
+}
+
+.detail__block {
+  display: flex;
+}
+
+.detail__block--img {
+  width: 50%;
+}
+
+.detail__block--content {
+  padding: 30px;
+  width: 50%;
+}
+
+.detail__block--sensation {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}

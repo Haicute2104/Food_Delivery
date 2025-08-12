@@ -4,6 +4,10 @@ export const getAllCategory = async () => {
   const result = await get("/admin/category");
   return result
 }
+export const getDetailCategory = async (id) => {
+  const result = await get(`/admin/category/detail/${id}`);
+  return result
+}
 export const createCategory = async (data) => {
   const result = await post("/admin/category/create", data);
   return result

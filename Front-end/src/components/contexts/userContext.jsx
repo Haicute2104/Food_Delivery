@@ -26,6 +26,7 @@ export const UserProvider = ({ children }) => {
  
   // Hàm cập nhật sau khi login
   const login = (user, role) => {
+    localStorage.setItem("role", "admin")
     setUser(user);
     setRole(role);
     setPermissions(role?.permissions || []);
@@ -37,6 +38,7 @@ export const UserProvider = ({ children }) => {
     setPermissions([]);
     localStorage.removeItem("tokenUser");
     localStorage.removeItem("user");
+    localStorage.removeItem("role")
   };
 
   return (

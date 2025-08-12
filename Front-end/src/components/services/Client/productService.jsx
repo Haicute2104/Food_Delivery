@@ -1,7 +1,7 @@
 import { get, patch, post, remove } from "../../utils/request"
 
-export const getAllListProduct = async () => {
-  const result = await get("admin/product");
+export const getAllListProduct = async (fillterKey = "", fillterValue = "", sortKey="", sortValue="") => {
+  const result = await get(`admin/product/?sortKey=${sortKey}&sortValue=${sortValue}&fillterKey=${fillterKey}&fillterValue=${fillterValue}`);
   return result
 }
 export const getInfoProduct = async (id) => {

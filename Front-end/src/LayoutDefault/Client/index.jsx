@@ -1,13 +1,13 @@
 import { Outlet } from "react-router-dom";
-import Footer from "./footer";
 import Header from "./header";
+import Footerr from "./footer";
 
 function LayoutDefaultClient(){
   return(
     <>
       <Header/>
       <Outlet/>
-      <Footer/>
+      <Footerr/>
     </>
   )
 }
